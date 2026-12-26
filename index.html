@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Life Quest</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Turn your habits into XP, HP and levels. You set every number.">
+<meta name="description" content="Turn your habits into EXP, HP and levels. You set every number.">
 <meta name="theme-color" content="#16141d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -80,7 +80,7 @@ button { cursor: pointer; }
 .badge.pop { animation: pop .6s ease; }
 @keyframes pop { 0%{transform:scale(1)} 35%{transform:scale(1.18)} 100%{transform:scale(1)} }
 .bars { display: grid; gap: 8px; min-width: 0; }
-.bar-row { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: center; }
+.bar-row { display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: center; }
 .bar-row .ico { font-family: var(--font-display); font-size: 13px; font-weight: 700; }
 .bar-row.hp .ico { color: var(--hp); }
 .bar-row.xp .ico { color: var(--xp); }
@@ -108,54 +108,27 @@ h2 {
 }
 .hint { color: var(--muted); font-size: 13px; margin: 0; }
 
-/* Quick log pad */
-.pad { display: grid; gap: 8px; }
-.pad-row {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch;
-  position: relative;
-}
-.pad-row .label {
-  grid-column: 1 / -1; display: flex; align-items: center; gap: 8px;
-  font-family: var(--font-display); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
-}
-.pip { display: inline-flex; gap: 3px; }
-.pip i { width: 7px; height: 7px; border-radius: 2px; background: var(--line); }
-.pip i.on { background: var(--fg); }
-.act {
-  border: 0; border-radius: var(--r); min-height: 54px; padding: 8px 12px;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 -3px 0 rgba(0,0,0,.28);
-  transition: transform .06s ease, filter .15s ease;
-}
-.act:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0,0,0,.28); }
-.act.neg { background: var(--hp-deep); color: #ffd9da; }
-.act.pos { background: var(--xp-deep); color: #ffe7b8; }
-.act .sym { font-family: var(--font-display); font-size: 22px; line-height: 1; }
-
 /* Habits */
 .habits { display: grid; gap: 8px; }
 .habit {
-  display: grid; grid-template-columns: 52px 1fr 52px; align-items: stretch;
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: stretch;
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
 }
 .habit .side {
-  border: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: 24px;
+  border: 0; padding: 8px 2px; min-height: 68px; display: grid; place-content: center; justify-items: center;
+  font-family: var(--font-display); font-size: 26px; line-height: 1;
 }
+.habit .side small { font: 600 13px/1.2 var(--font-body); font-variant-numeric: tabular-nums; margin-top: 4px; }
 .habit .side.neg { background: var(--hp-deep); color: #ffd9da; }
 .habit .side.pos { background: var(--xp-deep); color: #ffe7b8; }
 .habit .side:disabled { background: var(--panel-2); color: var(--line); cursor: default; }
 .habit .side:not(:disabled):active { filter: brightness(1.3); }
 .habit .body {
   min-width: 0; padding: 10px 12px; background: none; border: 0; text-align: left;
-  display: grid; gap: 4px;
+  display: grid; gap: 4px; align-content: center;
 }
-.habit .name { font-weight: 500; overflow-wrap: anywhere; }
+.habit .name { font-weight: 500; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
 .habit .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.chip {
-  font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-  padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--fg);
-}
 .btn {
   border: 1px solid var(--line); background: var(--panel-2); border-radius: 8px;
   padding: 9px 14px; font-weight: 500; font-size: 14px;
@@ -168,7 +141,7 @@ h2 {
 /* Rules form */
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 12px; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.field { display: grid; gap: 4px; min-width: 0; }
+.field { display: grid; gap: 4px; align-content: start; min-width: 0; }
 .field label, .table-head { font-size: 12px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
 .field input, .cell input {
   width: 100%; min-width: 0; padding: 10px 12px; border-radius: 8px;
@@ -176,8 +149,8 @@ h2 {
 }
 .field input:focus, .cell input:focus { border-color: var(--lvl); outline: none; }
 .field .sub { font-size: 12px; color: var(--muted); }
-.table { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px 10px; align-items: center; }
-.table .rowlab { font-family: var(--font-display); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.table { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px 10px; align-items: center; }
+.table .rowlab { font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
 .table-head.xp { color: var(--xp); }
 .table-head.hp { color: var(--hp); }
 .toggle { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; }
@@ -230,19 +203,18 @@ textarea {
   max-height: 92vh; overflow-y: auto;
 }
 .sheet form { display: grid; gap: 14px; }
-.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.seg label {
-  border: 1px solid var(--line); border-radius: 8px; padding: 10px 6px; text-align: center; cursor: pointer;
-  font-size: 14px; display: grid; gap: 2px;
+.side-set { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r); }
+.stepper { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; }
+.stepper button { min-height: 48px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); font-size: 22px; }
+.stepper input {
+  width: 100%; min-width: 0; text-align: center; font-size: 20px; font-weight: 600; border-radius: 8px;
+  background: var(--bg); border: 1px solid var(--line); font-variant-numeric: tabular-nums;
 }
-.seg label small { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
-.seg input { position: absolute; opacity: 0; pointer-events: none; }
-.seg input:checked + label { border-color: var(--lvl); background: var(--panel-2); }
-.seg input:focus-visible + label { outline: 2px solid var(--lvl); }
+.side-set.off .stepper { opacity: .35; }
 
 /* Floating numbers and toast */
 .float {
-  position: fixed; z-index: 30; pointer-events: none;
+  position: fixed; z-index: 30; pointer-events: none; white-space: nowrap;
   font-family: var(--font-display); font-weight: 700; font-size: 22px;
   text-shadow: 0 2px 0 rgba(0,0,0,.5);
   animation: rise 1s ease-out forwards;
@@ -277,7 +249,7 @@ textarea {
         <div class="bar" role="meter" aria-label="Health" id="hpBar"><div class="fill" id="hpFill"></div><div class="num" id="hpNum"></div></div>
       </div>
       <div class="bar-row xp">
-        <span class="ico">XP</span>
+        <span class="ico">EXP</span>
         <div class="bar" role="meter" aria-label="Experience" id="xpBar"><div class="fill" id="xpFill"></div><div class="num" id="xpNum"></div></div>
       </div>
     </div>
@@ -288,14 +260,6 @@ textarea {
   <!-- PLAY -->
   <div class="view" id="view-play">
     <div class="wrap">
-      <section>
-        <div class="sec-head">
-          <h2>Quick log</h2>
-          <p class="hint">Tap − for damage, + for XP</p>
-        </div>
-        <div class="pad" id="pad"></div>
-      </section>
-
       <section>
         <div class="sec-head">
           <h2>Habits</h2>
@@ -325,11 +289,11 @@ textarea {
               <input id="f-maxHp" type="number" inputmode="decimal" min="1" step="any">
             </div>
             <div class="field">
-              <label for="f-xp">Current XP</label>
+              <label for="f-xp">Current EXP</label>
               <input id="f-xp" type="number" inputmode="decimal" min="0" step="any">
             </div>
             <div class="field">
-              <label for="f-xpPerLevel">XP per level</label>
+              <label for="f-xpPerLevel">EXP per level</label>
               <input id="f-xpPerLevel" type="number" inputmode="decimal" min="1" step="any">
               <span class="sub">Same every level until you change it</span>
             </div>
@@ -343,24 +307,11 @@ textarea {
 
       <section>
         <div class="sec-head">
-          <h2>Rewards &amp; damage</h2>
+          <h2>EXP and damage per habit</h2>
           <span class="saved" id="saved2">Saved</span>
         </div>
         <div class="card">
-          <div class="table">
-            <span></span>
-            <span class="table-head xp">+ gives XP</span>
-            <span class="table-head hp">− takes HP</span>
-            <span class="rowlab">Easy</span>
-            <div class="cell"><input id="f-xp-easy" type="number" inputmode="decimal" min="0" step="any" aria-label="Easy XP"></div>
-            <div class="cell"><input id="f-dmg-easy" type="number" inputmode="decimal" min="0" step="any" aria-label="Easy damage"></div>
-            <span class="rowlab">Medium</span>
-            <div class="cell"><input id="f-xp-medium" type="number" inputmode="decimal" min="0" step="any" aria-label="Medium XP"></div>
-            <div class="cell"><input id="f-dmg-medium" type="number" inputmode="decimal" min="0" step="any" aria-label="Medium damage"></div>
-            <span class="rowlab">Hard</span>
-            <div class="cell"><input id="f-xp-hard" type="number" inputmode="decimal" min="0" step="any" aria-label="Hard XP"></div>
-            <div class="cell"><input id="f-dmg-hard" type="number" inputmode="decimal" min="0" step="any" aria-label="Hard damage"></div>
-          </div>
+          <div class="table" id="valueTable"></div>
         </div>
       </section>
 
@@ -368,9 +319,9 @@ textarea {
         <div class="sec-head"><h2>Game rules</h2></div>
         <div class="card">
           <label class="toggle"><input type="checkbox" id="f-refill">
-            <span>Refill HP on level up<small>Like Habitica: a new level heals you to full.</small></span></label>
+            <span>Refill HP on level up<small>A new level heals you to full.</small></span></label>
           <label class="toggle"><input type="checkbox" id="f-death">
-            <span>Lose a level when HP hits 0<small>XP resets to 0 and HP refills. Off: HP just refills.</small></span></label>
+            <span>Lose a level when HP hits 0<small>EXP resets to 0 and HP refills. Off: HP just refills.</small></span></label>
         </div>
       </section>
 
@@ -433,12 +384,22 @@ textarea {
           <label for="h-name">Name</label>
           <input id="h-name" type="text" maxlength="80" required placeholder="e.g. Go to the gym">
         </div>
-        <div class="field">
-          <span class="table-head">Difficulty</span>
-          <div class="seg" id="h-diff"></div>
+        <div class="side-set" id="h-up-set">
+          <label class="toggle"><input type="checkbox" id="h-up" checked><span>+ button<small>EXP gained per tap</small></span></label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-for="h-xp" aria-label="Less EXP per plus">−</button>
+            <input id="h-xp" type="number" inputmode="decimal" min="0" step="any" aria-label="EXP per plus">
+            <button type="button" data-step="1" data-for="h-xp" aria-label="More EXP per plus">+</button>
+          </div>
         </div>
-        <label class="toggle"><input type="checkbox" id="h-up" checked><span>Show + button<small>Doing it gives XP</small></span></label>
-        <label class="toggle"><input type="checkbox" id="h-down" checked><span>Show − button<small>Slipping costs HP</small></span></label>
+        <div class="side-set" id="h-down-set">
+          <label class="toggle"><input type="checkbox" id="h-down" checked><span>− button<small>HP lost per tap</small></span></label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-for="h-dmg" aria-label="Less Damage per minus">−</button>
+            <input id="h-dmg" type="number" inputmode="decimal" min="0" step="any" aria-label="Damage per minus">
+            <button type="button" data-step="1" data-for="h-dmg" aria-label="More Damage per minus">+</button>
+          </div>
+        </div>
         <div class="row">
           <button class="btn primary" type="submit" id="saveHabit">Save habit</button>
           <button class="btn danger" type="button" id="deleteHabit">Delete</button>
@@ -454,32 +415,38 @@ textarea {
 (function () {
   "use strict";
   var KEY = "lifequest.v1";
-  var DIFFS = ["easy", "medium", "hard"];
-  var DIFF_LABEL = { easy: "Easy", medium: "Medium", hard: "Hard" };
+  // Older saves had shared easy/medium/hard amounts; used only to convert them.
+  var OLD_XP = { easy: 5, medium: 10, hard: 20 }, OLD_DMG = { easy: 2, medium: 5, hard: 10 };
   var LOG_MAX = 150;
 
   function defaults() {
     return {
       settings: {
-        maxHp: 50, xpPerLevel: 100,
-        xp: { easy: 5, medium: 10, hard: 20 },
-        dmg: { easy: 2, medium: 5, hard: 10 },
+        maxHp: 50, xpPerLevel: 50,
         refillOnLevel: true, deathPenalty: true
       },
       stats: { hp: 50, xp: 0, level: 1 },
       habits: [
-        { id: uid(), name: "Workout", diff: "hard", up: true, down: false, ups: 0, downs: 0 },
-        { id: uid(), name: "Read 20 pages", diff: "medium", up: true, down: false, ups: 0, downs: 0 },
-        { id: uid(), name: "Drink a glass of water", diff: "easy", up: true, down: false, ups: 0, downs: 0 },
-        { id: uid(), name: "Junk food", diff: "medium", up: true, down: true, ups: 0, downs: 0 },
-        { id: uid(), name: "Doomscrolling", diff: "easy", up: false, down: true, ups: 0, downs: 0 }
+        starter("Open Life Quest within 5 min of waking", 5, 5, true, false),
+        starter("Trivial", 1, 1, true, true),
+        starter("Easy", 5, 2, true, false),
+        starter("Hard", 20, 10, false, true),
+        starter("Macro Level 1 (CF Belief, Method, Execution)", 10, 5, true, false)
       ],
       log: []
     };
   }
+  function starter(name, xp, dmg, up, down) {
+    return { id: uid(), name: name, xp: xp, dmg: dmg, up: up, down: down, ups: 0, downs: 0 };
+  }
   function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
   function num(v, fallback) { var n = Number(v); return isFinite(n) ? n : fallback; }
-  function fmt(n) { return String(Math.round(n * 10) / 10); }
+  function fmt(n) { return String(Math.round(n * 100) / 100); }
+
+  function amountOf(h, key, oldSettings, oldDefaults) {
+    var tier = oldDefaults[h.diff] !== undefined ? h.diff : "medium";
+    return Math.max(0, num(h[key], num(oldSettings && oldSettings[tier], oldDefaults[tier])));
+  }
 
   // Accept anything shaped like our state and fill gaps from defaults.
   function normalize(raw) {
@@ -490,7 +457,6 @@ textarea {
       settings: {
         maxHp: Math.max(1, num(s.maxHp, d.settings.maxHp)),
         xpPerLevel: Math.max(1, num(s.xpPerLevel, d.settings.xpPerLevel)),
-        xp: {}, dmg: {},
         refillOnLevel: s.refillOnLevel !== undefined ? !!s.refillOnLevel : true,
         deathPenalty: s.deathPenalty !== undefined ? !!s.deathPenalty : true
       },
@@ -498,17 +464,13 @@ textarea {
       habits: Array.isArray(raw.habits) ? raw.habits : d.habits,
       log: Array.isArray(raw.log) ? raw.log.slice(0, LOG_MAX) : []
     };
-    DIFFS.forEach(function (k) {
-      out.settings.xp[k] = Math.max(0, num(s.xp && s.xp[k], d.settings.xp[k]));
-      out.settings.dmg[k] = Math.max(0, num(s.dmg && s.dmg[k], d.settings.dmg[k]));
-    });
     out.stats.level = Math.max(1, Math.floor(num(st.level, 1)));
     out.stats.hp = Math.min(out.settings.maxHp, Math.max(0, num(st.hp, out.settings.maxHp)));
     out.stats.xp = Math.max(0, num(st.xp, 0));
     out.habits = out.habits.filter(function (h) { return h && typeof h.name === "string"; }).map(function (h) {
       return {
         id: h.id || uid(), name: h.name.slice(0, 80),
-        diff: DIFFS.indexOf(h.diff) >= 0 ? h.diff : "medium",
+        xp: amountOf(h, "xp", s.xp, OLD_XP), dmg: amountOf(h, "dmg", s.dmg, OLD_DMG),
         up: h.up !== false, down: h.down !== false,
         ups: Math.max(0, num(h.ups, 0)), downs: Math.max(0, num(h.downs, 0))
       };
@@ -521,7 +483,7 @@ textarea {
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
   // ---------- Game rules ----------
-  // Carry overflow XP into the next level, as many times as needed.
+  // Carry overflow EXP into the next level, as many times as needed.
   function settleLevels(events) {
     var S = state.settings, st = state.stats;
     while (st.xp >= S.xpPerLevel) {
@@ -542,32 +504,32 @@ textarea {
     events.push("death");
   }
 
-  function act(kind, diff, habitId, srcEl) {
+  function act(kind, habit, srcEl) {
     var S = state.settings, st = state.stats;
-    var habit = habitId ? findHabit(habitId) : null;
+    var anchor = srcEl.getBoundingClientRect(); // the button is re-rendered below
     var before = { hp: st.hp, xp: st.xp, level: st.level };
-    var amount = kind === "up" ? S.xp[diff] : S.dmg[diff];
+    var amount = kind === "up" ? habit.xp : habit.dmg;
     var events = [];
     if (kind === "up") {
       st.xp += amount;
       settleLevels(events);
-      if (habit) habit.ups += 1;
+      habit.ups += 1;
     } else {
       st.hp = Math.max(0, st.hp - amount);
       settleDeath(events);
-      if (habit) habit.downs += 1;
+      habit.downs += 1;
     }
     state.log.unshift({
-      id: uid(), t: Date.now(), kind: kind, diff: diff, amount: amount,
-      habitId: habit ? habit.id : null, name: habit ? habit.name : DIFF_LABEL[diff] + " task",
+      id: uid(), t: Date.now(), kind: kind, amount: amount,
+      habitId: habit.id, name: habit.name,
       events: events, before: before, levelAfter: st.level
     });
     if (state.log.length > LOG_MAX) state.log.length = LOG_MAX;
     save();
     renderHud(events, kind);
-    if (habit) renderHabits();
+    renderHabits();
     renderLog();
-    floatText(srcEl, (kind === "up" ? "+" + fmt(amount) + " XP" : "−" + fmt(amount) + " HP"), kind);
+    floatText(anchor, (kind === "up" ? "+" + fmt(amount) + " EXP" : "−" + fmt(amount) + " HP"), kind);
     try { if (navigator.vibrate) navigator.vibrate(kind === "up" ? 15 : [30, 40, 30]); } catch (e) {}
 
     if (events.indexOf("death") >= 0) {
@@ -575,7 +537,7 @@ textarea {
     } else if (events.indexOf("level") >= 0) {
       showToast("Level up! You're level " + st.level, "big");
     } else {
-      showToast((kind === "up" ? "+" + fmt(amount) + " XP · " : "−" + fmt(amount) + " HP · ") + (habit ? habit.name : DIFF_LABEL[diff]), "");
+      showToast((kind === "up" ? "+" + fmt(amount) + " EXP · " : "−" + fmt(amount) + " HP · ") + habit.name, "");
     }
   }
 
@@ -614,42 +576,21 @@ textarea {
   }
   function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
-  function pips(diff) {
-    var n = DIFFS.indexOf(diff) + 1, s = '<span class="pip" aria-hidden="true">';
-    for (var i = 1; i <= 3; i++) s += '<i class="' + (i <= n ? "on" : "") + '"></i>';
-    return s + "</span>";
-  }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
-  function renderPad() {
-    var S = state.settings;
-    $("pad").innerHTML = DIFFS.map(function (d) {
-      return '<div class="pad-row">' +
-        '<div class="label">' + pips(d) + DIFF_LABEL[d] + "</div>" +
-        '<button class="act neg" type="button" data-kind="down" data-diff="' + d + '" aria-label="' + DIFF_LABEL[d] + ' negative, minus ' + fmt(S.dmg[d]) + ' HP"><span class="sym">−</span>' + fmt(S.dmg[d]) + " HP</button>" +
-        '<button class="act pos" type="button" data-kind="up" data-diff="' + d + '" aria-label="' + DIFF_LABEL[d] + ' positive, plus ' + fmt(S.xp[d]) + ' XP"><span class="sym">+</span>' + fmt(S.xp[d]) + " XP</button>" +
-        "</div>";
-    }).join("");
-  }
-
   function renderHabits() {
-    var S = state.settings;
     if (!state.habits.length) {
-      $("habits").innerHTML = '<div class="empty">No habits yet. Add one, or use the quick log above.</div>';
+      $("habits").innerHTML = '<div class="empty">No habits yet. Add one to start earning EXP.</div>';
       return;
     }
     $("habits").innerHTML = state.habits.map(function (h) {
       return '<div class="habit">' +
-        '<button class="side neg" type="button" data-kind="down" data-habit="' + h.id + '" ' + (h.down ? "" : "disabled") + ' aria-label="' + esc(h.name) + ' minus">−</button>' +
-        '<button class="body" type="button" data-edit="' + h.id + '" aria-label="Edit ' + esc(h.name) + '">' +
+        '<button class="side neg" type="button" data-kind="down" data-habit="' + esc(h.id) + '" ' + (h.down ? "" : "disabled") + ' aria-label="' + esc(h.name) + ' minus ' + fmt(h.dmg) + ' HP">−' + (h.down ? "<small>" + fmt(h.dmg) + " HP</small>" : "") + "</button>" +
+        '<button class="body" type="button" data-edit="' + esc(h.id) + '" aria-label="Edit ' + esc(h.name) + '">' +
           '<span class="name">' + esc(h.name) + "</span>" +
-          '<span class="meta"><span class="chip">' + DIFF_LABEL[h.diff] + "</span>" +
-            (h.up ? "<span>+" + fmt(S.xp[h.diff]) + " XP</span>" : "") +
-            (h.down ? "<span>−" + fmt(S.dmg[h.diff]) + " HP</span>" : "") +
-            "<span>" + (h.up ? "▲" + h.ups : "") + (h.up && h.down ? " " : "") + (h.down ? "▼" + h.downs : "") + "</span>" +
-          "</span>" +
+          '<span class="meta">' + [h.up ? "+ " + h.ups : "", h.down ? "− " + h.downs : ""].filter(Boolean).join(" · ") + " taps</span>" +
         "</button>" +
-        '<button class="side pos" type="button" data-kind="up" data-habit="' + h.id + '" ' + (h.up ? "" : "disabled") + ' aria-label="' + esc(h.name) + ' plus">+</button>' +
+        '<button class="side pos" type="button" data-kind="up" data-habit="' + esc(h.id) + '" ' + (h.up ? "" : "disabled") + ' aria-label="' + esc(h.name) + ' plus ' + fmt(h.xp) + ' EXP">+' + (h.up ? "<small>" + fmt(h.xp) + " EXP</small>" : "") + "</button>" +
         "</div>";
     }).join("");
   }
@@ -671,8 +612,8 @@ textarea {
       if (e.events && e.events.indexOf("level") >= 0) ev = ' · <span class="event">Level ' + e.levelAfter + "!</span>";
       if (e.events && e.events.indexOf("death") >= 0) ev = ' · <span class="event">Fainted</span>';
       return '<div class="entry ' + e.kind + '"><span class="stripe"></span>' +
-        '<div class="what">' + esc(e.name) + "<small>" + DIFF_LABEL[e.diff] + " · " + timeLabel(e.t) + ev + "</small></div>" +
-        '<span class="amt">' + (e.kind === "up" ? "+" + fmt(e.amount) + " XP" : "−" + fmt(e.amount) + " HP") + "</span></div>";
+        '<div class="what">' + esc(e.name) + "<small>" + timeLabel(e.t) + ev + "</small></div>" +
+        '<span class="amt">' + (e.kind === "up" ? "+" + fmt(e.amount) + " EXP" : "−" + fmt(e.amount) + " HP") + "</span></div>";
     }).join("");
   }
 
@@ -686,26 +627,27 @@ textarea {
   function renderRules() {
     var S = state.settings;
     Object.keys(FIELD_MAP).forEach(function (id) { if (document.activeElement !== $(id)) $(id).value = fmt(FIELD_MAP[id]()); });
-    DIFFS.forEach(function (d) {
-      if (document.activeElement !== $("f-xp-" + d)) $("f-xp-" + d).value = fmt(S.xp[d]);
-      if (document.activeElement !== $("f-dmg-" + d)) $("f-dmg-" + d).value = fmt(S.dmg[d]);
-    });
+    $("valueTable").innerHTML = '<span class="table-head">Habit</span><span class="table-head xp">+ EXP</span><span class="table-head hp">− HP</span>' +
+      state.habits.map(function (h) {
+        return '<span class="rowlab">' + esc(h.name) + "</span>" + ["xp", "dmg"].map(function (k) {
+          return '<div class="cell"><input type="number" inputmode="decimal" min="0" step="any" data-value="' + k + '" data-id="' + esc(h.id) +
+            '" value="' + fmt(h[k]) + '" aria-label="' + esc(h.name) + (k === "xp" ? " EXP per plus" : " damage per minus") + '"></div>';
+        }).join("");
+      }).join("");
     $("f-refill").checked = S.refillOnLevel;
     $("f-death").checked = S.deathPenalty;
     $("f-maxHp").setAttribute("min", "1");
     $("f-hp").setAttribute("max", S.maxHp);
   }
 
-  function renderAll() { renderHud(); renderPad(); renderHabits(); renderLog(); renderRules(); }
+  function renderAll() { renderHud(); renderHabits(); renderLog(); renderRules(); }
 
   // ---------- Effects ----------
-  function floatText(el, text, kind) {
-    if (!el) return;
-    var r = el.getBoundingClientRect();
+  function floatText(r, text, kind) {
     var f = document.createElement("div");
     f.className = "float " + kind;
     f.textContent = text;
-    f.style.left = (r.left + r.width / 2) + "px";
+    f.style.left = Math.min(innerWidth - 60, Math.max(60, r.left + r.width / 2)) + "px";
     f.style.top = (r.top - 4) + "px";
     document.body.appendChild(f);
     setTimeout(function () { f.remove(); }, 1000);
@@ -726,8 +668,7 @@ textarea {
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-kind]");
     if (b && !b.disabled) {
-      if (b.dataset.habit) { var h = findHabit(b.dataset.habit); if (h) act(b.dataset.kind, h.diff, h.id, b); }
-      else act(b.dataset.kind, b.dataset.diff, null, b);
+      var h = findHabit(b.dataset.habit); if (h) act(b.dataset.kind, h, b);
       return;
     }
     var e = ev.target.closest("[data-edit]");
@@ -758,19 +699,18 @@ textarea {
     if (id === "f-xpPerLevel") { v = readPos(id, 1); if (v !== null) { S.xpPerLevel = v; settleLevels(events); } }
     if (id === "f-xp") { v = readPos(id, 0); if (v !== null) { st.xp = v; settleLevels(events); } }
     if (id === "f-level") { v = readPos(id, 1); if (v !== null) st.level = Math.floor(v); }
-    save(); renderHud(events); renderRules(); renderPad(); renderHabits();
+    save(); renderHud(events); renderRules(); renderHabits();
     if (events.length) showToast("Level up! You're level " + st.level, "big", true);
     flashSaved("saved1");
   }
   ["f-hp", "f-maxHp", "f-xp", "f-xpPerLevel", "f-level"].forEach(function (id) { $(id).addEventListener("change", onCharChange); });
-  DIFFS.forEach(function (d) {
-    ["xp", "dmg"].forEach(function (k) {
-      $("f-" + k + "-" + d).addEventListener("change", function () {
-        var v = readPos("f-" + k + "-" + d, 0);
-        if (v !== null) state.settings[k][d] = v;
-        save(); renderRules(); renderPad(); renderHabits(); flashSaved("saved2");
-      });
-    });
+  // Update in place: re-rendering the table would drop focus from the next field.
+  $("valueTable").addEventListener("change", function (ev) {
+    var el = ev.target, h = findHabit(el.dataset.id), v = Number(el.value);
+    if (!h) return;
+    if (el.value !== "" && isFinite(v) && v >= 0) h[el.dataset.value] = v;
+    el.value = fmt(h[el.dataset.value]);
+    save(); renderHabits(); flashSaved("saved2");
   });
   $("f-refill").addEventListener("change", function (e) { state.settings.refillOnLevel = e.target.checked; save(); });
   $("f-death").addEventListener("change", function (e) { state.settings.deathPenalty = e.target.checked; save(); });
@@ -816,21 +756,27 @@ textarea {
 
   // Habit sheet
   var editingId = null, delArmed;
-  $("h-diff").innerHTML = DIFFS.map(function (d) {
-    return '<input type="radio" name="h-diff" id="h-diff-' + d + '" value="' + d + '"><label for="h-diff-' + d + '">' + DIFF_LABEL[d] + '<small id="h-diff-sub-' + d + '"></small></label>';
-  }).join("");
+  function syncSides() {
+    ["up", "down"].forEach(function (k) { $("h-" + k + "-set").classList.toggle("off", !$("h-" + k).checked); });
+  }
+  $("h-up").addEventListener("change", syncSides);
+  $("h-down").addEventListener("change", syncSides);
+  document.querySelectorAll("[data-step]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = $(b.dataset.for);
+      el.value = fmt(Math.max(0, num(el.value, 0) + Number(b.dataset.step)));
+    });
+  });
   function openSheet(id) {
     var h = id ? findHabit(id) : null;
     editingId = h ? h.id : null;
     $("sheetTitle").textContent = h ? "Edit habit" : "New habit";
     $("h-name").value = h ? h.name : "";
-    var diff = h ? h.diff : "medium";
-    DIFFS.forEach(function (d) {
-      $("h-diff-" + d).checked = d === diff;
-      $("h-diff-sub-" + d).textContent = "+" + fmt(state.settings.xp[d]) + " / −" + fmt(state.settings.dmg[d]);
-    });
+    $("h-xp").value = fmt(h ? h.xp : 5);
+    $("h-dmg").value = fmt(h ? h.dmg : 5);
     $("h-up").checked = h ? h.up : true;
     $("h-down").checked = h ? h.down : true;
+    syncSides();
     $("deleteHabit").hidden = !h;
     $("deleteHabit").classList.remove("armed"); $("deleteHabit").textContent = "Delete";
     $("scrim").hidden = false;
@@ -845,14 +791,14 @@ textarea {
     e.preventDefault();
     var name = $("h-name").value.trim();
     if (!name) { $("h-name").focus(); return; }
-    var diff = (document.querySelector('input[name="h-diff"]:checked') || {}).value || "medium";
+    var xp = Math.max(0, num($("h-xp").value, 0)), dmg = Math.max(0, num($("h-dmg").value, 0));
     var up = $("h-up").checked, down = $("h-down").checked;
     if (!up && !down) up = true;
     if (editingId) {
       var h = findHabit(editingId);
-      if (h) { h.name = name; h.diff = diff; h.up = up; h.down = down; }
+      if (h) { h.name = name; h.xp = xp; h.dmg = dmg; h.up = up; h.down = down; }
     } else {
-      state.habits.push({ id: uid(), name: name, diff: diff, up: up, down: down, ups: 0, downs: 0 });
+      state.habits.push({ id: uid(), name: name, xp: xp, dmg: dmg, up: up, down: down, ups: 0, downs: 0 });
     }
     save(); renderHabits(); closeSheet();
   });

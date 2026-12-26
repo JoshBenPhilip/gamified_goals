@@ -1,5 +1,5 @@
 // Cache the app shell so it opens offline once installed. Bump VERSION when files change.
-const VERSION = "life-quest-v1";
+const VERSION = "life-quest-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"];
 
 self.addEventListener("install", (e) => {

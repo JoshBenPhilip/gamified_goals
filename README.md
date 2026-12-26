@@ -1,21 +1,21 @@
 # Life Quest
 
-A stripped-down Habitica. You get an HP bar, an XP bar and a level, plus easy, medium and hard buttons for **+** (gain XP) and **−** (take damage). You set every number yourself.
+A small habit game: an HP bar, an EXP bar, a level, and a list of habits with **+** (gain EXP) and **−** (take damage). Every habit has its own numbers.
 
-## What you can set (Rules tab)
+## Changing the numbers
 
-| Setting | Default | What it does |
-|---|---|---|
-| Max HP | 50 | Size of the health bar |
-| Current HP | 50 | Your health right now |
-| XP per level | 100 | XP needed for each level. It stays the same every level until you change it |
-| Current XP / Level | 0 / 1 | Edit these directly if you want |
-| + XP (easy / medium / hard) | 5 / 10 / 20 | XP gained when you tap + |
-| − damage (easy / medium / hard) | 2 / 5 / 10 | HP lost when you tap − |
-| Refill HP on level up | on | Same as Habitica |
-| Lose a level when HP hits 0 | on | XP resets to 0 and HP refills. When off, HP just refills |
+- **One habit:** tap its name, then set the EXP per + and the damage per −. You can also switch either button off.
+- **All habits at once:** Rules tab → *EXP and damage per habit*.
 
-Leftover XP carries into the next level. The Log tab lists every tap, and **Undo** reverses the last one.
+| Rules tab setting | Default |
+|---|---|
+| Max HP / current HP | 50 / 50 |
+| EXP per level | 50, the same every level |
+| Current EXP / level | 0 / 1 |
+| Refill HP on level up | on |
+| Lose a level when HP hits 0 | on: EXP resets to 0 and HP refills. When off, HP just refills |
+
+Leftover EXP carries into the next level. The Log tab lists every tap, and **Undo** reverses the last one.
 
 ## Install on your phone
 
